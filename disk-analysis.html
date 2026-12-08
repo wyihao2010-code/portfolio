@@ -9,8 +9,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="product.css?v=20261127-disk">
-  <link rel="stylesheet" href="disk-analysis.css?v=20261127-disk">
-  <script src="disk-analysis.js?v=20261127-disk" defer></script>
+  <link rel="stylesheet" href="disk-analysis.css?v=20261208-sunburst">
+  <script src="disk-analysis.js?v=20261208-sunburst" defer></script>
 </head>
 <body class="disk-page">
   <a class="skip-link" href="#experience">跳至交互演示</a>
@@ -62,25 +62,23 @@
 
           <div class="disk-workspace">
             <div class="disk-chart-pane">
-              <div class="sunburst-stage">
-                <svg id="disk-sunburst" class="sunburst-svg" viewBox="0 0 560 560" role="img" aria-label="交互式磁盘空间旭日图"></svg>
-                <button type="button" class="sunburst-center" id="sunburst-center" aria-label="当前目录概览，点击返回上级">
-                  <span class="center-back" id="center-back"></span>
-                  <strong class="center-name" id="center-name">Macintosh HD</strong>
-                  <span class="center-size" id="center-size"><b>348.6</b><small>GB</small></span>
-                  <span class="center-meta" id="center-meta">点击扇区下钻</span>
-                </button>
+              <div class="sunburst-stage" id="sunburst-stage">
+                <canvas id="disk-sunburst" class="sunburst-canvas" tabindex="0" role="img" aria-label="交互式磁盘空间旭日图：点击文件夹扇区平滑下钻，点击中心圆盘返回上级，拖拽扇区至底部收集器预演清理"></canvas>
               </div>
-              <p class="chart-footnote" id="chart-footnote">悬停扇区联动列表 · 点击文件夹下钻 · 拖拽扇区或点击 + 加入收集器</p>
+              <p class="chart-footnote" id="chart-footnote">点击文件夹平滑下钻 · 点击中心或面包屑倒放返回 · 拖拽扇区或点击 + 加入收集器</p>
             </div>
 
             <aside class="disk-list-pane" aria-label="当前目录明细">
               <div class="disk-list-head">
                 <div>
-                  <strong id="list-title">Macintosh HD</strong>
-                  <small id="list-summary">共 5 项 · 348.6 GB</small>
+                  <div class="list-title-row">
+                    <span class="list-head-dot" id="list-head-dot" aria-hidden="true"></span>
+                    <strong id="list-title">Macintosh HD</strong>
+                    <span class="list-preview-pill is-hidden" id="list-preview-pill">悬停预览</span>
+                  </div>
+                  <small id="list-summary">共 4 项 · 348.6 GB</small>
                 </div>
-                <span class="list-hint">按磁盘占用排序</span>
+                <span class="list-hint" id="list-hint">按磁盘占用排序</span>
               </div>
               <div class="disk-list" id="disk-list" role="list"></div>
             </aside>
